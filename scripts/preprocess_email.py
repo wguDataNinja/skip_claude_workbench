@@ -9,11 +9,13 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from skip_workbench.cli import preprocess_impl
+from skip_workbench.cli import log_cli_result, preprocess_impl
 
 
 def main() -> int:
-    print(json.dumps(preprocess_impl(), indent=2, sort_keys=True))
+    result = preprocess_impl()
+    log_cli_result("preprocess", None, result)
+    print(json.dumps(result, indent=2, sort_keys=True))
     return 0
 
 

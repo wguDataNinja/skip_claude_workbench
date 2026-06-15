@@ -1,5 +1,7 @@
 # Secrets
 .env
+.env.*
+!.env.example
 
 # Generated data
 data/
@@ -9,7 +11,10 @@ out/
 *.eml
 *.mbox
 *.pst
+*.ost
 *.olm
+*.msg
+*.p7m
 *.bak
 *.backup-*.md
 

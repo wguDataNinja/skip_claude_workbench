@@ -160,13 +160,15 @@ def _primary_email_address(values: Iterable[str]) -> str | None:
 
 def normalize_source_label(source: Any) -> str:
     lowered = str(source or "").lower()
-    if "yahoo" in lowered:
+    if lowered in {"generic-imap", "generic_imap"}:
+        return "generic-imap"
+    if lowered in {"yahoo-imap", "yahoo_imap", "yahoo"} or "yahoo" in lowered:
         return "yahoo"
-    if any(token in lowered for token in {"keyes_m365", "microsoft365", "office365", "exchange", "outlook", "godaddy"}):
+    if lowered == "keyes_m365" or any(token in lowered for token in {"microsoft365", "office365", "exchange", "godaddy"}):
         return "keyes_m365"
     if "keyes_pst" in lowered or "pst" in lowered:
         return "keyes_pst"
-    if "export" in lowered:
+    if lowered == "outlook_export" or "export" in lowered:
         return "outlook_export"
     return "unknown"
 

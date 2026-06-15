@@ -65,6 +65,7 @@ def _load_env_file() -> None:
 class Settings:
     yahoo_email: str | None
     yahoo_app_password: str | None
+    yahoo_imap_host: str
     imap_email: str | None
     imap_password: str | None
     imap_host: str
@@ -84,6 +85,7 @@ def load_settings() -> Settings:
     return Settings(
         yahoo_email=os.getenv("YAHOO_EMAIL") or None,
         yahoo_app_password=os.getenv("YAHOO_APP_PASSWORD") or None,
+        yahoo_imap_host=os.getenv("YAHOO_IMAP_HOST", "imap.mail.yahoo.com"),
         imap_email=os.getenv("IMAP_EMAIL") or None,
         imap_password=os.getenv("IMAP_PASSWORD") or None,
         imap_host=os.getenv("IMAP_HOST", "imap.mail.yahoo.com"),

@@ -4,9 +4,15 @@ from __future__ import annotations
 from argparse import ArgumentParser
 from pathlib import Path
 import shutil
+import sys
 
 
 TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "templates" / "claude_workspace"
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from skip_workbench.system_log import log_system_event
 
 
 def main() -> int:
@@ -39,6 +45,20 @@ def main() -> int:
             print(f"Copied directory: {item.name} -> {dest}")
 
     print(f"Done. Copied {copied}, skipped {skipped}.")
+    log_system_event(
+        event="bootstrap claude workspace",
+        command_summary="python3 scripts/bootstrap_claude_workspace.py",
+        result="success",
+        details={
+            "output directory": args.out,
+            "files created": copied,
+            "files skipped": skipped,
+            "force overwrite": args.force,
+            "private data touched": "yes if existing workspace was overwritten" if args.force else "no",
+            "mailbox-modifying actions": "none",
+            "secrets logged": "no",
+        },
+    )
     return 0
 
 

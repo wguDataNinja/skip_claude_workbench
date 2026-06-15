@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from skip_workbench.cli import fetch_impl
+from skip_workbench.cli import fetch_impl, log_cli_result
 
 
 def main() -> int:
@@ -18,7 +18,9 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=50)
     parser.add_argument("--since", type=str, default=None)
     args = parser.parse_args()
-    print(json.dumps(fetch_impl(args.limit, args.since), indent=2, sort_keys=True))
+    result = fetch_impl(args.limit, args.since)
+    log_cli_result("fetch", args, result)
+    print(json.dumps(result, indent=2, sort_keys=True))
     return 0
 
 
