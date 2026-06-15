@@ -1,0 +1,33 @@
+# Secrets
+.env
+
+# Generated data
+data/
+out/
+
+# Email artifacts
+*.eml
+*.mbox
+*.pst
+*.olm
+*.bak
+*.backup-*.md
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Node (if any)
+node_modules/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
