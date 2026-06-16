@@ -8,7 +8,7 @@ Current implementation aligned with safety claims: Pass with concerns. The IMAP 
 
 Simple enough: Pass with concerns. The repo is small, but the pipeline has many stages for version one, and the knowledge layer already implies more structure than it can reliably maintain.
 
-Ready for private GitHub push: Pass with concerns. Tracked files did not include generated private email data or secrets. The local working tree is dirty, private ignored data exists, and untracked `REPO_SPEC.md` exists. Push only tracked/intentional files, confirm `.env`, `data/`, and `out/` remain ignored.
+Ready for private GitHub push: Pass with concerns. Tracked files did not include generated private email data or secrets. The local working tree is dirty, private ignored data exists, and untracked `docs/internal/REPO_SPEC.md` exists. Push only tracked/intentional files, confirm `.env`, `data/`, and `out/` remain ignored.
 
 Ready for Skip production use: Fail. It is not ready to touch Skip's real accounts until there are tests for read-only IMAP behavior, body/context leakage, backup behavior, caps, and a written first-run plan with a recent date range.
 
@@ -37,7 +37,7 @@ Files inspected:
 - `templates/claude_workspace/CLAUDE.md`
 - `templates/claude_workspace/Skip-Answers.md`
 - `templates/claude_workspace/Skip-Claude-Context.md`
-- `REPO_SPEC.md` as an untracked but relevant top-level spec file
+- `docs/internal/REPO_SPEC.md` as an untracked but relevant top-level spec file
 - `.env` configuration shape only; values redacted, secret values not copied into this audit
 - generated `data/` artifacts by file inventory, size, schema, counts, consistency, source labels, and body/context leakage checks
 - generated `out/claude_workspace/` artifacts by file inventory, headings, counts, placeholder/body-field checks, and context leakage checks
@@ -99,11 +99,11 @@ templates/claude_workspace/Skip-Claude-Context.md
 - Included ignored generated `data/` artifacts: raw `.eml`, archive JSONL, exports, normalized data, analysis, knowledge, and state. After the user's follow-up instruction, I inspected these artifacts by structure and counts, and parsed raw email headers/body text for risk signals without quoting body content.
 - Included ignored generated `out/claude_workspace/` artifacts and backups. After the user's follow-up instruction, I inspected these generated Markdown artifacts.
 - Included ignored `__pycache__` files.
-- Included untracked `REPO_SPEC.md`.
+- Included untracked `docs/internal/REPO_SPEC.md`.
 
 I am not reproducing raw email body content or secret values here. File names, schemas, counts, and non-secret metadata were inspected.
 
-Git status was not clean before the audit. Files already modified before I wrote this audit: `README.md`, `notes/session_log.md`; untracked: `REPO_SPEC.md`.
+Git status was not clean before the audit. Files already modified before I wrote this audit: `README.md`, `notes/session_log.md`; untracked: `docs/internal/REPO_SPEC.md`.
 
 Ignored/generated files inspected after the user's follow-up instruction:
 
@@ -264,7 +264,7 @@ The practical implementation is closer to "local email archive plus heuristic re
 
 `templates/claude_workspace/Skip-Claude-Context.md`: Blank context template. Fine, but its headings differ from generated `apply-skip-answers` output. Keep, but align headings.
 
-`REPO_SPEC.md` untracked: Extensive trust/spec document. Useful, but docs overstate proof because there are no tests. If kept, commit intentionally only after revising claims.
+`docs/internal/REPO_SPEC.md` untracked: Extensive trust/spec document. Useful, but docs overstate proof because there are no tests. If kept, commit intentionally only after revising claims.
 
 ## 5. Safety Claim Verification
 
@@ -455,7 +455,7 @@ Local ignored generated files exist now: `.env`, raw emails, archive/normalized/
 
 `.env` has non-empty Yahoo and generic IMAP credential fields. Values were not copied into this audit.
 
-`REPO_SPEC.md` is untracked. If it is intended for private GitHub, add it intentionally after revising overclaims.
+`docs/internal/REPO_SPEC.md` is untracked. If it is intended for private GitHub, add it intentionally after revising overclaims.
 
 Recommended `.gitignore` additions:
 
@@ -499,7 +499,7 @@ Minimal tests before production:
 Must do before private push:
 
 - Confirm only intended files are staged; do not force-add ignored data.
-- Decide whether to commit `REPO_SPEC.md`; if yes, revise "proven" claims to say "verified by code inspection, not automated tests."
+- Decide whether to commit `docs/internal/REPO_SPEC.md`; if yes, revise "proven" claims to say "verified by code inspection, not automated tests."
 - Add this audit.
 - Keep `.env`, `data/`, `out/`, and pyc files ignored.
 - Consider adding `.env.*`, `*.ost`, and `*.msg` to `.gitignore`.

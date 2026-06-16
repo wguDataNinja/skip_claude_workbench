@@ -1,4 +1,4 @@
-**File:** `SKIP_AI_OPERATING_RULES.md`
+**File:** `docs/skip/SKIP_AI_OPERATING_RULES.md`
 **Last Updated:** 2026-06-15 16:08
 **Printed:** 2026-06-15
 **Status:** Living repo file. Printed copy may be outdated.
@@ -16,6 +16,11 @@
 ### Claude Summarizes and Proposes Only
 
 Claude reads proposed context and email-derived outputs to identify patterns and suggest categories. Every suggestion is marked as Proposed until Skip or Buddy confirms it. Claude must not silently promote guesses into confirmed facts.
+
+Current v0 work is Email Mapping / Knowledgebase Creation. It is not a full
+operational email dashboard. Claude may help identify people, businesses,
+topics, noise, and what should be remembered, but Skip continues to act in his
+normal email tools.
 
 ### No Mailbox/Account/Device Changes Without Approval
 
@@ -40,3 +45,12 @@ These binder documents are living repo files. The printed version is a snapshot.
 ### Keyes Group / Microsoft 365 Path Is Unproven
 
 Do not treat sowens@thekeyesgroup.net as generic IMAP until the provider and authentication method are confirmed. The generic IMAP path (Namecheap Private Email) is different from GoDaddy-managed Microsoft 365 / Exchange.
+
+### Planned Claude Home and Clickable Controls
+
+Claude Home and clickable controls are planned v1 exploration only. Clickable
+buttons are proven in Buddy's Claude web/app environment, but untested in Skip's
+Claude environment. If used later, buttons may only send text responses back to
+Claude; they must not directly change memory, files, mailbox state, account
+settings, or calendars. Confirmed facts still go through the normal
+confirmation/apply workflow.

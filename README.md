@@ -24,11 +24,12 @@ Trust artifacts:
 
 * AGENTS.md — OpenCode/local-agent instructions for Buddy's MacBook
 * CLAUDE.md — Claude agent operating rules (primary after transfer to Skip's PC/workspace)
-* REPO_SPEC.md
-* CODEX_AUDIT.md
-* AUDIT_RESPONSE_PLAN.md
+* docs/internal/REPO_SPEC.md
+* docs/internal/CODEX_AUDIT.md
+* docs/internal/AUDIT_RESPONSE_PLAN.md
 * AGENT_LOG.md — narrative agent audit log
 * SYSTEM_LOG.md — metadata-only operational log
+* prompts/ — workflow-code prompts for triage and confirmation loops
 * Skip-Answers.md
 * Skip-Claude-Context.md
 
@@ -48,6 +49,14 @@ Validated with Buddy test data (Yahoo and generic IMAP):
 * 8 automated tests pass
 
 Still blocked for Skip production use. See blockers below.
+
+Version framing:
+
+* Broad project goal: Email Triage.
+* v0/current repo: Email Mapping Workbench / Email Knowledgebase Builder.
+* v1/planned exploration: Claude-facing Email-AI interface, including Claude Home, Email Result Format usage, high-priority candidates, Email View/downstream UI, filters, Outlook search strings, and optional clickable prompt controls if Skip's environment supports them.
+
+v0 builds the confirmed knowledgebase future triage will rely on. It is mapping / knowledgebase creation, not a full operational email dashboard.
 
 Proven
 
@@ -76,9 +85,43 @@ Still Planned
 * Outlook Classic Windows PST export/import path
 * Claude Code/Codex workspace setup for Skip
 * Claude phone/project context workflow for Skip
+* Claude Home prompt validation in Skip's Claude environment
 * Better thread reconstruction across aliases/sources
 * Attachment metadata extraction
 * Optional web/manual review UI
+
+⸻
+
+Scope: Email Mapping
+
+Skip Workbench currently supports **Email Mapping**: safely copying approved email
+locally, extracting contacts, businesses, topics, and noise, proposing mappings,
+and writing confirmed facts to durable memory.
+
+v0 mostly asks:
+
+* Who is this?
+* What business/entity is this?
+* Is this important to Skip?
+* Is this noise?
+* What should Claude remember?
+
+A future **Email View** may show one row per email, support filters by
+entity/business/priority/date/source/confidence/noise status, and provide Find
+in Outlook search strings using sender + subject + date/time.
+
+That future view is planned, not implemented. Until then, `prompts/email-result-format.md`
+provides a lightweight chat-convention format for when Claude shows specific
+emails to Skip in conversation.
+
+Skip continues to use Outlook as primary email client.
+
+Claude Home is planned v1, not v0. The draft prompt lives in
+`prompts/skip-home.md` and remains untested in Skip's actual Claude environment.
+
+Clickable controls are proven in Buddy's Claude web/app environment, but remain
+untested in Skip's Claude environment. v1 may use them as prompt shortcuts if
+validated. They must only submit text responses, not execute actions directly.
 
 ⸻
 
@@ -90,13 +133,13 @@ and the human-curated contact/business map.
 
 | File | Purpose |
 |------|---------|
-| `SKIP_AI_APP_OVERVIEW.md` | What the workbench is and why it exists |
-| `SKIP_AI_SAFETY_PROMISES.md` | Local-first, read-only, no account changes, proposed vs confirmed |
-| `SKIP_AI_OPERATING_RULES.md` | Who does what, rules for Claude, rules for production use |
-| `Skip-People-And-Businesses.md` | Human-facing curated contact/business/account map (first-class output) |
+| `docs/skip/SKIP_AI_APP_OVERVIEW.md` | What the workbench is and why it exists |
+| `docs/skip/SKIP_AI_SAFETY_PROMISES.md` | Local-first, read-only, no account changes, proposed vs confirmed |
+| `docs/skip/SKIP_AI_OPERATING_RULES.md` | Who does what, rules for Claude, rules for production use |
+| `docs/skip/Skip-People-And-Businesses.md` | Human-facing curated contact/business/account map (first-class output) |
 | `Skip-Claude-Context.md` | Durable context for Claude (auto-generated from confirmed answers) |
 
-Skip-People-And-Businesses.md is a first-class human-facing output. It is
+docs/skip/Skip-People-And-Businesses.md is a first-class human-facing output. It is
 not auto-generated from email. Buddy and Skip maintain it directly.
 
 The triage packet (Skip-Triage-Packet-NNN.md) is a post-ingestion review

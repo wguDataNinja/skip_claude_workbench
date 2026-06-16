@@ -54,6 +54,23 @@ Logs are not security by themselves. Logs are evidence. The repo still needs cod
 
 ## 4. Scope
 
+### Version Framing
+
+- Broad project goal: Email Triage.
+- v0/current repo: Email Mapping Workbench / Email Knowledgebase Builder.
+- v1/planned exploration: Claude-facing Email-AI interface.
+
+v0 builds the confirmed knowledgebase future triage will rely on. It asks who
+people/senders are, what business/entity they belong to, whether they matter to
+Skip, whether they are noise, and what Claude should remember. It is not a full
+operational Email View or dashboard.
+
+v1 is planned/brainstorming only and is not implemented or tested in Skip's
+Claude environment. Possible v1 pieces include Claude Home, Email Result Format
+usage, high-priority candidates, Email View/downstream UI, filtering by
+entity/priority/date/source/confidence, Find in Outlook search strings, and
+clickable prompt controls if Skip's environment supports them.
+
 ### Version One Does:
 
 - Fetch selected email from configured IMAP sources (read-only).
@@ -368,9 +385,9 @@ The generated workspace under `out/` is local-only by default. If a reviewed con
 | File | Purpose | User-Facing? | Touches Private Data? | Edit Manually? |
 |------|---------|-------------|----------------------|----------------|
 | `README.md` | Operational documentation, setup, commands, identity reference | Yes | No | Yes |
-| `REPO_SPEC.md` | Full repo specification, trust document, design rationale | Yes | No | Yes |
-| `CODEX_AUDIT.md` | Adversarial audit findings and risk register | Yes | No | Yes |
-| `AUDIT_RESPONSE_PLAN.md` | Official response plan for audit findings and hardening | Yes | No | Yes |
+| `docs/internal/REPO_SPEC.md` | Full repo specification, trust document, design rationale | Yes | No | Yes |
+| `docs/internal/CODEX_AUDIT.md` | Adversarial audit findings and risk register | Yes | No | Yes |
+| `docs/internal/AUDIT_RESPONSE_PLAN.md` | Official response plan for audit findings and hardening | Yes | No | Yes |
 | `AGENTS.md` | OpenCode/local-agent instructions for Buddy's MacBook development | Yes | No | Yes |
 | `AGENT_LOG.md` | Narrative audit log for AI/local agent work | Yes | No | Yes |
 | `SYSTEM_LOG.md` | Metadata-only operational log for CLI/script and support actions | Yes | No | Yes |
@@ -414,6 +431,16 @@ The generated workspace under `out/` is local-only by default. If a reviewed con
 | `templates/claude_workspace/CLAUDE.md` | Agent rules template for bootstrapped workspace | Yes (copy) | No | Yes |
 | `templates/claude_workspace/Skip-Claude-Context.md` | Blank context template for bootstrapped workspace | Yes (copy) | No | Yes |
 | `templates/claude_workspace/Skip-Answers.md` | Confirmation template with guidance comments | Yes (copy) | No | Yes |
+
+#### Prompts
+
+| File | Purpose | User-Facing? | Touches Private Data? | Edit Manually? |
+|------|---------|-------------|----------------------|----------------|
+| `prompts/README.md` | Prompts index, structure rules, deferred list | Yes | No | Yes |
+| `prompts/triage-loop.md` | Single durable triage loop prompt | Yes | No | Yes |
+| `prompts/apply-confirmations.md` | Apply Skip/Buddy confirmations into durable memory | Yes | No | Yes |
+| `prompts/email-result-format.md` | Chat convention for showing specific emails with Find in Outlook strings | Yes | No | Yes |
+| `prompts/skip-home.md` | Planned v1 Claude Home prompt, untested in Skip's Claude environment | Yes | No | Yes |
 
 ## 15. Command Reference
 
@@ -465,7 +492,7 @@ The generated workspace under `out/` is local-only by default. If a reviewed con
 |------|------|-----------------|------------------------------|
 | `Skip-Claude-Context.md` | **Durable context.** The main output. Contains confirmed people, businesses, priorities. Given to Claude as context. | Auto-generated from `apply-skip-answers` after Skip fills `Skip-Answers.md` | Yes — Skip should verify the confirmed sections |
 | `Skip-Answers.md` | **Confirmation file.** Skip writes confirmations, corrections, and priority rules here. These are merged into durable context by `apply-skip-answers`. | Skip or Buddy edits manually | Yes — contains Skip's judgments |
-| `REPO_SPEC.md` | **Audit/trust/spec document.** This file. Explains what the repo does, why, and how to trust it. | Buddy maintains | Read once for understanding |
+| `docs/internal/REPO_SPEC.md` | **Audit/trust/spec document.** This file. Explains what the repo does, why, and how to trust it. | Buddy maintains | Read once for understanding |
 
 ### Supporting Documents
 
@@ -480,7 +507,7 @@ The generated workspace under `out/` is local-only by default. If a reviewed con
 
 - **`Skip-Claude-Context.md` is durable context.** It is the system of record for human-confirmed email understanding. Claude reads this file to understand Skip's people, businesses, and priorities.
 - **`Skip-Answers.md` is the confirmation/correction file.** Skip writes answers here. The `apply-skip-answers` command reads this file and produces the durable context. It is the human input point in the loop.
-- **`REPO_SPEC.md` is the audit/trust/spec document.** Read this to understand what the repo does, why it exists, and how to verify it is safe.
+- **`docs/internal/REPO_SPEC.md` is the audit/trust/spec document.** Read this to understand what the repo does, why it exists, and how to verify it is safe.
 - **Draft context is proposed only.** Never treat draft output as confirmed fact.
 - **README is operational.** It tells you how to set up and run commands.
 - **Session log is historical detail.** It captures development decisions, test results, and open questions.
@@ -655,10 +682,23 @@ Clearly marked as **deferred** — not planned for version one:
 - Claude phone / Claude Project workflow integration
 - Microsoft Graph API support (only if needed)
 - Calendar management (only if explicitly approved later; probably not version one)
+- **Email View / downstream UI** — a deterministic filtered table showing one row
+  per email with filters by entity/business/priority/date/source/confidence and
+  Find in Outlook search strings. Existing classification data
+  (`email_classifications.jsonl`) could support this, but no deterministic view
+  command or UI exists yet. If implemented later, Email View should include
+  Outlook search strings per row so Skip can find the original in Outlook.
+- **Claude Home** — planned v1 prompt only. The draft lives in
+  `prompts/skip-home.md` and remains untested in Skip's Claude environment.
+- **Clickable Claude controls** — proven in Buddy's Claude web/app environment
+  using `onclick="sendPrompt('...')"`, but untested in Skip's Claude
+  environment. If used later, buttons must only submit text back to Claude and
+  must not directly modify files, memory, mailbox state, account settings, or
+  calendars.
 
 ## 26. Version One Definition
 
-**Version one is successful when Buddy can:**
+**Version one is Email Mapping.** Version one is successful when Buddy can:
 
 1. Ingest a limited recent set of Skip's email (30–60 days) from one or both sources.
 2. Produce a manageable review list (under 20 questions, under 20 proposed contacts, under 15 proposed businesses).
@@ -697,7 +737,7 @@ Clearly marked as **deferred** — not planned for version one:
 ## 29. Maintenance Rules for Future Agents
 
 - **Update `Skip-Claude-Context.md`** when confirmed context changes (people, businesses, priority rules).
-- **Update `REPO_SPEC.md`** when repo behavior, scope, or architecture changes.
+- **Update `docs/internal/REPO_SPEC.md`** when repo behavior, scope, or architecture changes.
 - **Update `README.md`** when commands, workflow, or setup change.
 - **Keep generated and private files ignored.** Do not remove patterns from `.gitignore` without reviewing what they protect.
 - **Do not add write-capable email behavior** (send, delete, archive, move, mark read/unread) without explicit design review and Skip's approval.

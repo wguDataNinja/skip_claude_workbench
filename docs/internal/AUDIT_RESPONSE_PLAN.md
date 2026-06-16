@@ -75,14 +75,14 @@ Logs are important and are now part of the trust boundary for this checkpoint.
 
 - Confirm staged files intentionally.
 - Do not commit `.env`, `data/`, `out/`, raw mail, backups, or logs with secrets.
-- Patch `REPO_SPEC.md` overclaims.
+- Patch `docs/internal/REPO_SPEC.md` overclaims.
 - Add `.gitignore` improvements:
   - `.env.*`
   - `!.env.example`
   - `*.ost`
   - `*.msg`
   - `*.p7m`
-- Include `CODEX_AUDIT.md` intentionally if committing.
+- Include `docs/internal/CODEX_AUDIT.md` intentionally if committing.
 - Include `AUDIT_RESPONSE_PLAN.md` intentionally if committing.
 - Resolve pre-existing README/session log changes intentionally.
 

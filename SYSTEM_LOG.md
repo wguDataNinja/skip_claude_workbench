@@ -182,7 +182,7 @@ This log is metadata-only.
 - Email/mailbox modified: No
 - Settings changed: No
 - Production data touched: No
-- Files created: SKIP_AI_APP_OVERVIEW.md, SKIP_AI_SAFETY_PROMISES.md, SKIP_AI_OPERATING_RULES.md, Skip-People-And-Businesses.md, templates/claude_workspace/Skip-Triage-Packet-TEMPLATE.md
+- Files created: docs/skip/SKIP_AI_APP_OVERVIEW.md, docs/skip/SKIP_AI_SAFETY_PROMISES.md, docs/skip/SKIP_AI_OPERATING_RULES.md, docs/skip/Skip-People-And-Businesses.md, templates/claude_workspace/Skip-Triage-Packet-TEMPLATE.md
 - Files modified: README.md, AGENT_LOG.md, SYSTEM_LOG.md
 - Result: generic-imap bug confirmed fixed; export warning present; context safe and capped; 8/8 tests pass; binder docs created; still not ready for Skip production
 

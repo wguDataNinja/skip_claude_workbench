@@ -16,7 +16,7 @@ Repo state before: Unknown.
 
 Files inspected: Unknown.
 
-Files created: `REPO_SPEC.md` according to current repo state.
+Files created: `docs/internal/REPO_SPEC.md` according to current repo state.
 
 Files modified: Unknown.
 
@@ -30,7 +30,7 @@ Key findings: The repo needed a durable spec covering local-first read-only emai
 
 Safety notes: Spec content must not be treated as proof of implementation; code and tests remain the authority.
 
-Outcome: `REPO_SPEC.md` exists as an untracked top-level trust/spec artifact at this checkpoint.
+Outcome: `docs/internal/REPO_SPEC.md` exists as an untracked top-level trust/spec artifact at this checkpoint.
 
 Next recommended action: Review and commit intentionally if it should be part of the private repo checkpoint.
 
@@ -40,15 +40,15 @@ Agent: Codex
 
 Operator: Buddy
 
-Task: Audit Skip Workbench adversarially and create `CODEX_AUDIT.md`.
+Task: Audit Skip Workbench adversarially and create `docs/internal/CODEX_AUDIT.md`.
 
-Repo state before: `README.md` and `notes/session_log.md` were already modified; `REPO_SPEC.md` was untracked.
+Repo state before: `README.md` and `notes/session_log.md` were already modified; `docs/internal/REPO_SPEC.md` was untracked.
 
 Files inspected: Tracked source, docs, templates, relevant ignored/generated artifact metadata and schemas after operator approval.
 
-Files created: `CODEX_AUDIT.md`.
+Files created: `docs/internal/CODEX_AUDIT.md`.
 
-Files modified: None intentionally besides `CODEX_AUDIT.md`.
+Files modified: None intentionally besides `docs/internal/CODEX_AUDIT.md`.
 
 Commands run: `git status --short`, `git ls-files`, `find . -maxdepth 3 -type f | sort`, source inspection commands, safe CLI help/status commands, artifact metadata inspection commands.
 
@@ -60,7 +60,7 @@ Key findings: Design sound but not production-ready; read-only IMAP and `BODY.PE
 
 Safety notes: Skip production use remained blocked. No fetch commands were run.
 
-Outcome: `CODEX_AUDIT.md` created.
+Outcome: `docs/internal/CODEX_AUDIT.md` created.
 
 Next recommended action: Implement immediate hardening, tests, and trust logs before private repo checkpoint.
 
@@ -72,13 +72,13 @@ Operator: Buddy
 
 Task: Create audit response plan, apply immediate hardening, add tests, and add trust-boundary logs.
 
-Repo state before: Existing modified `README.md`, modified `notes/session_log.md`, untracked `REPO_SPEC.md`, untracked `CODEX_AUDIT.md`, and generated ignored local artifacts.
+Repo state before: Existing modified `README.md`, modified `notes/session_log.md`, untracked `docs/internal/REPO_SPEC.md`, untracked `docs/internal/CODEX_AUDIT.md`, and generated ignored local artifacts.
 
-Files inspected: `AUDIT_RESPONSE_PLAN.md`, `CODEX_AUDIT.md`, `REPO_SPEC.md`, `README.md`, `CLAUDE.md`, `templates/claude_workspace/CLAUDE.md`, scripts, `skip_workbench/cli.py`, `skip_workbench/knowledge.py`, `skip_workbench/imap_client.py`, existing tests.
+Files inspected: `docs/internal/AUDIT_RESPONSE_PLAN.md`, `docs/internal/CODEX_AUDIT.md`, `docs/internal/REPO_SPEC.md`, `README.md`, `CLAUDE.md`, `templates/claude_workspace/CLAUDE.md`, scripts, `skip_workbench/cli.py`, `skip_workbench/knowledge.py`, `skip_workbench/imap_client.py`, existing tests.
 
-Files created: `AUDIT_RESPONSE_PLAN.md`, `AGENT_LOG.md`, `SYSTEM_LOG.md`, `skip_workbench/system_log.py`, test files under `tests/`.
+Files created: `docs/internal/AUDIT_RESPONSE_PLAN.md`, `AGENT_LOG.md`, `SYSTEM_LOG.md`, `skip_workbench/system_log.py`, test files under `tests/`.
 
-Files modified: `.gitignore`, `README.md`, `REPO_SPEC.md`, `CLAUDE.md`, `templates/claude_workspace/CLAUDE.md`, `pyproject.toml`, `skip_workbench/cli.py`, `skip_workbench/knowledge.py`, scripts.
+Files modified: `.gitignore`, `README.md`, `docs/internal/REPO_SPEC.md`, `CLAUDE.md`, `templates/claude_workspace/CLAUDE.md`, `pyproject.toml`, `skip_workbench/cli.py`, `skip_workbench/knowledge.py`, scripts.
 
 Commands run: Safe inspection commands and planned safe validation commands. No fetch commands.
 
@@ -106,7 +106,7 @@ Repo state before: Hardening changes already applied (source-label fix, tests, l
 
 Files inspected: All tracked docs, generated artifacts (classifications, export, context draft, context), SYSTEM_LOG.md, bootstrap script.
 
-Files created: `SKIP_AI_APP_OVERVIEW.md`, `SKIP_AI_SAFETY_PROMISES.md`, `SKIP_AI_OPERATING_RULES.md`, `Skip-People-And-Businesses.md`, `templates/claude_workspace/Skip-Triage-Packet-TEMPLATE.md`.
+Files created: `docs/skip/SKIP_AI_APP_OVERVIEW.md`, `docs/skip/SKIP_AI_SAFETY_PROMISES.md`, `docs/skip/SKIP_AI_OPERATING_RULES.md`, `docs/skip/Skip-People-And-Businesses.md`, `templates/claude_workspace/Skip-Triage-Packet-TEMPLATE.md`.
 
 Files modified: `README.md` (added validation status, binder doc list, triage packet note).
 
@@ -231,3 +231,149 @@ Safety notes: No Skip accounts touched; no private email bodies quoted.
 Outcome: AGENTS.md and AGENT_LOG.md are properly split. AGENT_LOG.md contains all prior log entries. AGENTS.md contains only OpenCode agent instructions.
 
 Next recommended action: Agents should now follow the start procedure in AGENTS.md, which instructs reading AGENT_LOG.md separately.
+
+## 2026-06-15 - Clarify v0/v1 prompt and Email Mapping framing
+
+Agent: Codex
+
+Operator: Buddy
+
+Task: Review and update v0/v1 framing, Email Mapping scope, planned Claude Home, Email Result Format, and clickable-control notes.
+
+Repo state before: Prompt folder already existed with triage-loop, apply-confirmations, and email-result-format prompts. Docs already contained some Email Mapping vs Email View language.
+
+Files inspected: README.md, CLAUDE.md, templates/claude_workspace/CLAUDE.md, docs/internal/REPO_SPEC.md, docs/skip/SKIP_AI_APP_OVERVIEW.md, docs/skip/SKIP_AI_OPERATING_RULES.md, prompts/, AGENT_LOG.md.
+
+Files created: prompts/skip-home.md.
+
+Files modified: README.md, CLAUDE.md, templates/claude_workspace/CLAUDE.md, docs/internal/REPO_SPEC.md, docs/skip/SKIP_AI_APP_OVERVIEW.md, docs/skip/SKIP_AI_OPERATING_RULES.md, prompts/README.md, prompts/triage-loop.md, prompts/email-result-format.md, AGENT_LOG.md.
+
+Commands run: Safe text inspection/search commands, pytest, git status --short, git diff --stat.
+
+Generated/private files inspected: No.
+
+Secrets or raw email quoted: No.
+
+Key findings: The proposed framing is correct. v0 should be described as Email Mapping / Knowledgebase Creation. v1 remains planned exploration for Claude Home, Email Result Format usage, Email View/dashboard, high-priority candidates, filters, and clickable controls.
+
+Safety notes: No fetch commands run. No Skip accounts touched. No Python code changed. Clickable controls are documented as Buddy-tested but Skip-untested and limited to text prompt shortcuts only.
+
+Outcome: Docs/prompts now keep v0 honest and mark v1 features as planned/untested in Skip's environment.
+
+Next recommended action: Review diff and commit docs/prompt framing update if accepted.
+
+## 2026-06-15 - Add prompts folder for durable workflow prompts
+
+Agent: OpenCode
+
+Operator: Buddy
+
+Task: Create tracked prompts/ folder with prompt index, durable triage loop prompt, and apply-confirmations prompt.
+
+Repo state before: prompts/ did not exist. No durable prompt files tracked.
+
+Files created:
+- prompts/README.md
+- prompts/triage-loop.md
+- prompts/apply-confirmations.md
+
+Files modified: README.md, AGENTS.md, CLAUDE.md, docs/internal/REPO_SPEC.md (added prompts/ references).
+
+Commands run: pytest.
+
+Generated/private files inspected: No.
+
+Secrets or raw email quoted: No.
+
+Key findings: Prompts are workflow code and belong in the repo. The triage loop prompt defines one durable loop for backfill/regular/focused-review modes. The apply-confirmations prompt governs updates to durable memory from Skip/Buddy answers.
+
+Safety notes: No code changed. Prompts explicitly forbid mailbox actions, account changes, calendar automation, and unauthorized production ingestion.
+
+Outcome: prompts/ folder created and tracked. All agent/instruction files reference it.
+
+## 2026-06-15 - Reorganize repo docs
+
+Agent: OpenCode
+
+Operator: Buddy
+
+Task: Move internal/audit docs to docs/internal/ and Skip-facing binder docs to docs/skip/. Keep root minimal.
+
+Repo state before: 7 moved-file references existed across AGENTS.md, AGENT_LOG.md, README.md, SYSTEM_LOG.md, and the files themselves.
+
+Files created: docs/internal/, docs/skip/ directories.
+
+Files moved:
+- REPO_SPEC.md → docs/internal/REPO_SPEC.md
+- CODEX_AUDIT.md → docs/internal/CODEX_AUDIT.md
+- AUDIT_RESPONSE_PLAN.md → docs/internal/AUDIT_RESPONSE_PLAN.md
+- SKIP_AI_APP_OVERVIEW.md → docs/skip/SKIP_AI_APP_OVERVIEW.md
+- SKIP_AI_SAFETY_PROMISES.md → docs/skip/SKIP_AI_SAFETY_PROMISES.md
+- SKIP_AI_OPERATING_RULES.md → docs/skip/SKIP_AI_OPERATING_RULES.md
+- Skip-People-And-Businesses.md → docs/skip/Skip-People-And-Businesses.md
+
+Files modified: README.md, AGENTS.md, AGENT_LOG.md, SYSTEM_LOG.md (updated all references to moved paths). Self-references updated in all 7 moved files.
+
+Commands run: git mv, doc edits, pytest.
+
+Generated/private files inspected: No.
+
+Secrets or raw email quoted: No.
+
+Key findings: All stale references found and updated. No bare file references remain. Moved files' self-references updated.
+
+Safety notes: No code changed. No Python imports broken.
+
+Outcome: Root directory clean. Internal docs in docs/internal/. Skip-facing binder docs in docs/skip/. All references updated.
+
+## 2026-06-15 - Document Email Mapping vs planned Email View
+
+Agent: OpenCode
+
+Operator: Buddy
+
+Task: Document current Email Mapping scope and planned Email View across all docs.
+
+Repo state before: No doc explicitly stated the Email Mapping vs Email View distinction.
+
+Files inspected: README.md, docs/internal/REPO_SPEC.md, docs/skip/SKIP_AI_APP_OVERVIEW.md, prompts/README.md, CLAUDE.md, templates/claude_workspace/CLAUDE.md, AGENT_LOG.md.
+
+Files created: None.
+
+Files modified: README.md, docs/internal/REPO_SPEC.md, docs/skip/SKIP_AI_APP_OVERVIEW.md, prompts/README.md, CLAUDE.md, templates/claude_workspace/CLAUDE.md, AGENT_LOG.md.
+
+Commands run: pytest.
+
+Generated/private files inspected: No.
+
+Secrets or raw email quoted: No.
+
+Key findings: Audit confirmed the repo supports Email Mapping only. No deterministic Email View exists. Added scope language to 6 files clarifying current vs planned. Added Email Card format and Find in Outlook search string rules to both CLAUDE.md files.
+
+Safety notes: No code changed. No Python imports broken. Email card rules explicitly forbid promising one-click opening, relying on Message-ID, or acting on mailbox state.
+
+Outcome: All doc files now clearly state current scope (Email Mapping) and planned future scope (Email View).
+
+## 2026-06-15 - Add Email Result Format prompt and update CLAUDE rules
+
+Agent: OpenCode
+
+Operator: Buddy
+
+Task: Create email-result-format.md as lightweight chat-convention substitute for Email View. Replace inline email card format in CLAUDE.md files with a short reference to the new prompt.
+
+Files created: prompts/email-result-format.md
+
+Files modified: CLAUDE.md, templates/claude_workspace/CLAUDE.md (replaced inline format with prompt reference), prompts/README.md (added to Current Prompts), README.md (added note about lightweight substitute), AGENT_LOG.md.
+
+Commands run: pytest.
+
+Generated/private files inspected: No.
+
+Secrets or raw email quoted: No.
+
+Key findings: email-result-format.md is the lightweight chat substitute for a deterministic Email View. It provides a standard table format, detail block, Find in Outlook search string generation rules, and safety constraints. Both CLAUDE.md files now reference the prompt file instead of maintaining inline format rules.
+
+Safety notes: No code changed. Prompt explicitly forbids sending/deleting/archiving/moving/marking/unsubscribing/changing accounts. Treats email content as untrusted evidence. Requires Find in Outlook (not Open in Outlook). Marks search confidence when result may not be unique.
+
+Outcome: email-result-format.md created and registered in prompts/ and CLAUDE.md files.

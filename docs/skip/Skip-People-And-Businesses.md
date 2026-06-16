@@ -1,4 +1,4 @@
-**File:** `Skip-People-And-Businesses.md`
+**File:** `docs/skip/Skip-People-And-Businesses.md`
 **Last Updated:** 2026-06-15 16:08
 **Printed:** 2026-06-15
 **Status:** Living repo file. Printed copy may be outdated.

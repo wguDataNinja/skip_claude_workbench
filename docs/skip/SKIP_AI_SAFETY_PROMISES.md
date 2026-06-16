@@ -1,4 +1,4 @@
-**File:** `SKIP_AI_SAFETY_PROMISES.md`
+**File:** `docs/skip/SKIP_AI_SAFETY_PROMISES.md`
 **Last Updated:** 2026-06-15 16:08
 **Printed:** 2026-06-15
 **Status:** Living repo file. Printed copy may be outdated.
