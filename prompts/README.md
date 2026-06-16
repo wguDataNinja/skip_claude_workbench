@@ -61,6 +61,7 @@ if the word "triage" causes operational overclaiming.
 | `apply-confirmations.md` | Apply Skip/Buddy confirmations from answered triage packets or Skip-Answers.md |
 | `email-result-format.md` | Lightweight chat-convention format for showing specific emails to Skip |
 | `skip-home.md` | Planned v1 Claude Home prompt; untested in Skip's Claude environment |
+| `skip-claude-setup.md` | Setup prompt for cloning repo onto Skip's PC and initial configuration |
 
 ## Deferred Prompts
 

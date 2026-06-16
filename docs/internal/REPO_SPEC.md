@@ -439,6 +439,9 @@ The generated workspace under `out/` is local-only by default. If a reviewed con
 | `prompts/README.md` | Prompts index, structure rules, deferred list | Yes | No | Yes |
 | `prompts/triage-loop.md` | Single durable triage loop prompt | Yes | No | Yes |
 | `prompts/apply-confirmations.md` | Apply Skip/Buddy confirmations into durable memory | Yes | No | Yes |
+| `prompts/email-result-format.md` | Lightweight chat-convention for showing specific emails | Yes | No | Yes |
+| `prompts/skip-home.md` | Planned v1 Claude Home prompt | Yes | No | Yes |
+| `prompts/skip-claude-setup.md` | Setup prompt for Skip PC handoff and initial configuration | Yes | No | Yes |
 | `prompts/email-result-format.md` | Chat convention for showing specific emails with Find in Outlook strings | Yes | No | Yes |
 | `prompts/skip-home.md` | Planned v1 Claude Home prompt, untested in Skip's Claude environment | Yes | No | Yes |
 
@@ -695,6 +698,16 @@ Clearly marked as **deferred** — not planned for version one:
   environment. If used later, buttons must only submit text back to Claude and
   must not directly modify files, memory, mailbox state, account settings, or
   calendars.
+
+## 25b. Skip PC Handoff Target
+
+The first handoff target is cloning or mirroring this repo onto Skip's PC under
+`Desktop/claude_work` (Skip's currently known Claude-accessible workspace).
+The setup prompt at `prompts/skip-claude-setup.md` guides Claude through this.
+
+After handoff, Claude should verify what files it can actually see before
+attempting any ingestion or mapping. Do not run production ingestion until
+Skip/Buddy approves the source, scope, and review plan.
 
 ## 26. Version One Definition
 

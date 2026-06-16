@@ -63,7 +63,7 @@ Claude may choose the best packet shape after seeing real email-derived outputs.
 - answered packet is saved/frozen
 - Buddy/Claude copies confirmed answers into `Skip-Answers.md`
 - `apply-skip-answers` promotes confirmed facts into `Skip-Claude-Context.md`
-- structured promotion to confirmed contacts/business/rules is TODO
+- structured promotion to confirmed contacts/business/rules is deferred
 
 ### Logs
 

@@ -2,6 +2,10 @@
 
 Skip-Claude-Context.md is the durable source of truth for Skip's Claude context.
 
+For first-time setup on Skip's PC, see `prompts/skip-claude-setup.md`.
+
+Skip-Claude-Context.md is the durable source of truth for Skip's Claude context.
+
 For a planned v1 Claude Home starting point, see `prompts/skip-home.md`.
 It is not part of v0 Email Mapping and remains untested in Skip's Claude
 environment.

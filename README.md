@@ -9,7 +9,7 @@ email accounts
 → normalized archive
 → contact/business/priority analysis
 → proposed Claude context
-→ Buddy/Skip confirms or corrects
+→ Skip confirms or corrects
 → durable Skip-Claude-Context.md
 
 The main user-facing output is:
@@ -37,18 +37,25 @@ Trust artifacts:
 
 Current Status
 
-Not ready for Skip production use yet.
+Production-ready for v0 Email Mapping on approved local email sources, pending Skip-specific setup and approval.
 
-Validated with Buddy test data (Yahoo and generic IMAP):
+Scoped status:
 
-* Pipeline runs end-to-end on existing test data
+* v0 (Email Mapping / Knowledgebase Creation) pipeline is tested and working on development email paths.
+* Skip production ingestion has NOT happened yet. It requires Skip approval, credentials, and source/date scope.
+* Keyes Group / Microsoft 365 path is unproven.
+* Skip-specific setup is not complete. See `prompts/skip-claude-setup.md`.
+
+Validated on development email data:
+
+* Pipeline runs end-to-end
 * Source-label bug (generic-imap → unknown) is fixed
 * Export includes untrusted-content warning
 * Context generation applies caps for contacts, businesses, and questions
 * SYSTEM_LOG.md records metadata-only entries for pipeline commands
 * 8 automated tests pass
 
-Still blocked for Skip production use. See blockers below.
+Remaining steps before Skip production use:
 
 Version framing:
 
@@ -533,6 +540,28 @@ Current Limitations
 * Generic IMAP does not equal Microsoft 365 / Exchange.
 * Skip’s real accounts are not connected yet.
 * No web UI exists yet.
+
+⸻
+
+Skip PC Handoff
+
+Target GitHub repo: `https://github.com/wguDataNinja/skip_claude_workbench`
+
+When cloning or mirroring this repo onto Skip's PC, use `prompts/skip-claude-setup.md`
+as the setup prompt for Skip's Claude environment.
+
+Skip's currently known Claude-accessible workspace is `Desktop/claude_work`.
+Claude should verify what files it can actually see after cloning.
+
+The setup prompt guides Claude through:
+- cloning/mirroring the repo
+- reading the required docs in order
+- configuring `.env` from `.env.example`
+- obtaining email access credentials (Yahoo app password, Keyes Group / Microsoft 365 access)
+- logging setup steps to `SYSTEM_LOG.md`
+- starting with safe checks, not ingestion
+
+Do not run production ingestion until Skip/Buddy approves the source, scope, and review plan.
 
 ⸻
 

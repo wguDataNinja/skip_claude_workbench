@@ -377,3 +377,27 @@ Key findings: email-result-format.md is the lightweight chat substitute for a de
 Safety notes: No code changed. Prompt explicitly forbids sending/deleting/archiving/moving/marking/unsubscribing/changing accounts. Treats email content as untrusted evidence. Requires Find in Outlook (not Open in Outlook). Marks search confidence when result may not be unique.
 
 Outcome: email-result-format.md created and registered in prompts/ and CLAUDE.md files.
+
+## 2026-06-15 - GitHub/Skip PC handoff prep and Skip Claude setup prompt
+
+Agent: OpenCode
+
+Operator: Buddy
+
+Task: Prepare repo for GitHub packaging and Skip PC handoff. Create skip-claude-setup.md. Remove Buddy test account references from Skip-facing docs. Add handoff section to README.
+
+Files created: prompts/skip-claude-setup.md
+
+Files modified: docs/skip/SKIP_AI_APP_OVERVIEW.md, docs/skip/SKIP_AI_SAFETY_PROMISES.md, docs/skip/SKIP_AI_OPERATING_RULES.md, docs/skip/Skip-People-And-Businesses.md (rewritten for Skip-focus, Buddy test refs removed), README.md (added Skip PC Handoff section, GitHub URL, claude_work reference), CLAUDE.md (added reference to skip-claude-setup.md), prompts/README.md (added skip-claude-setup.md), docs/internal/REPO_SPEC.md (added handoff target and prompt inventory), AGENT_LOG.md.
+
+Commands run: pytest.
+
+Generated/private files inspected: No.
+
+Secrets or raw email quoted: No.
+
+Key findings: Skip-facing docs now focus on Skip's accounts, Keyes/M365 path, and local PC safety. Buddy test accounts (taranovel@yahoo.com, buddy@buddyowens.net) removed from docs/skip/. README retains test proxy references as development context. skip-claude-setup.md provides full setup workflow for Skip's Claude environment.
+
+Safety notes: No code changed. Setup prompt explicitly forbids production ingestion before approval. Warns Claude to verify file access before proceeding.
+
+Outcome: Repo ready for GitHub packaging and Skip PC handoff.
